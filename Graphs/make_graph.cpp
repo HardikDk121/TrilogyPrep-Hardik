@@ -1,79 +1,119 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-typedef vector<int> vi;
-typedef vector<vi> vvi;
-typedef vector<bool> vb;
-typedef vector<vb> vvb;
-typedef unordered_set<int> usi;
-typedef pair<int, vvi> pivvi;
-typedef unordered_map<int, int> umii;
-typedef unordered_map<int, umii> umiumii;
-typedef unordered_map<int, usi> umiusi;
+// ================== Typedefs for common structures ==================
+
+// A simple list of integers
+typedef vector<int> VectorInt;
+
+// A 2D list (matrix) of integers
+typedef vector<VectorInt> VectorVectorInt;
+
+// A list of boolean values (often used for visited arrays in graphs)
+typedef vector<bool> VectorBool;
+
+// A 2D list (matrix) of boolean values (e.g., adjacency matrix representation)
+typedef vector<VectorBool> VectorVectorBool;
+
+// An unordered set of integers (fast lookup of unique integers)
+typedef unordered_set<int> UnorderedSetInt;
+
+// A map from int → int (e.g., storing weights or counts)
+typedef unordered_map<int, int> UnorderedMapIntInt;
+
+// A map from int → (map of int → int)
+// Useful for weighted adjacency list (u → (v → weight))
+typedef unordered_map<int, UnorderedMapIntInt> UnorderedMapIntToMap;
+
+// A map from int → set of integers
+// Useful for unweighted adjacency list (u → {v1, v2, v3})
+typedef unordered_map<int, UnorderedSetInt> UnorderedMapIntToSet;
+
+// A pair of (number of vertices, edge list)
+// Example: (5, {{1,2},{2,3}})
+typedef pair<int, VectorVectorInt> GraphPair;
+
+// ====================================================================
 
 #define forn(i, n) for (int i = 0; i < n; i++)
 
-vector<int> input_vi()
-{
-    int n;
-    cin >> n;
-    vector<int> v(n);
-    for (int i = 0; i < n; i++)
-    {
-        cin >> v[i];
+VectorInt inputVectorInt() {
+  int n;
+  cin >> n;
+  VectorInt vertex(n);
+  for (int i = 0; i < n; i++) {
+    cin >> vertex[i];
+  }
+  return vertex;
+}
+
+void printVectorInt(VectorInt vertex) {
+  int n = vertex.size();
+  for (int i = 0; i < n; i++) {
+    cout << vertex[i] << "\t";
+  }
+  cout << "\n";
+  vertex[0] = 10; // modifies local copy only
+}
+
+void makeAdjMatrixUnDirectedUnWeighted(GraphPair &graph) {
+  int vertex = graph.first;
+  VectorVectorInt edges = graph.second;
+  VectorVectorBool adj_matrix(vertex, VectorBool(vertex, false));
+  for (auto edge : edges) {
+    int u = edge[0];
+    int v = edge[1];
+    adj_matrix[u][v] = true;
+    adj_matrix[v][u] = true; // undirected graph
+  }
+  for (int i = 0; i < vertex; i++) {
+    cout << "Row " << i << ": ";
+    for (int j = 0; j < vertex; j++) {
+      cout << adj_matrix[i][j] << " ";
     }
-    return v;
+    cout << endl;
+  }
 }
 
-void print_vi(vector<int> v)
-{
-    int n = v.size();
-    for (int i = 0; i < n; i++)
-    {
-        cout << v[i] << "\t";
+void makeAdjList(GraphPair &graph) {
+  int vertex = graph.first;
+  VectorVectorInt edges = graph.second;
+  UnorderedMapIntToSet adj_list;
+  for (auto edge : edges) {
+    int u = edge[0];
+    int v = edge[1];
+    adj_list[u].insert(v);
+    adj_list[v].insert(u); // undirected graph
+  }
+  for (auto &[key, value] : adj_list) {
+    cout << "Vertex " << key << ": ";
+    for (auto nbr : value) {
+      cout << nbr << " ";
     }
-    cout << "\n";
-    v[0] = 10;
+    cout << endl;
+  }
 }
 
-void make_adj_matrix(pivvi &graph)
-{
-    //
+void convertToAdjList(VectorVectorBool &adj_matrix) {
+  //
 }
 
-void make_adj_list(pivvi &graph)
-{
-    //
+void convertToAdjMatrix(UnorderedMapIntToSet &adj_list) {}
+
+void convertToAdjMatrix(UnorderedMapIntToMap &adj_list) {
+  //
 }
 
-void convert_to_adj_list(vvb &adj_matrix)
-{
-    //
+GraphPair dummyGraph() {
+  int v = 7;
+  VectorVectorInt edges({{1, 2}, {1, 3}, {1, 4}, {2, 5}});
+  return {v, edges};
 }
 
-void convert_to_adj_matrix(umiusi &adj_list)
-{
-    //
+void solve() {
+  GraphPair graph1 = dummyGraph();
+  makeAdjMatrixUnDirectedUnWeighted(graph1);
+  makeAdjList(graph1);
 }
 
-void convert_to_adj_matrix(umiumii &adj_list)
-{
-    //
-}
-
-pivvi dummy_graph()
-{
-    int v = 7;
-    vvi edges({{1, 2}, {1, 3}, {1, 4}, {2, 5}});
-    return {v, edges};
-}
-
-void solve()
-{
-    pivvi graph1 = dummy_graph();
-}
-
-int main()
-{
-    solve();
-}
+int main() { solve(); }
