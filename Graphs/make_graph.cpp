@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <unordered_map>
 using namespace std;
 
 // ================== Typedefs for common structures ==================
@@ -33,7 +34,13 @@ typedef unordered_map<int, UnorderedSetInt> UnorderedMapIntToSet;
 // Example: (5, {{1,2},{2,3}})
 typedef pair<int, VectorVectorInt> GraphPair;
 
+typedef pair<int, unordered_set<int>> DirectedGraphPair;
 // ====================================================================
+typedef unordered_map<int, int> edgesWeight;
+
+typedef unordered_map<int, edgesWeight> vertexMap;
+
+typedef unordered_map<int, vertexMap> graphMap;
 
 #define forn(i, n) for (int i = 0; i < n; i++)
 
@@ -56,7 +63,7 @@ void printVectorInt(VectorInt vertex) {
   vertex[0] = 10; // modifies local copy only
 }
 
-void makeAdjMatrixUnDirectedUnWeighted(GraphPair &graph) {
+void makeAdjMatrix_UnDirected_UnWeighted(GraphPair &graph) {
   int vertex = graph.first;
   VectorVectorInt edges = graph.second;
   VectorVectorBool adj_matrix(vertex, VectorBool(vertex, false));
@@ -75,6 +82,49 @@ void makeAdjMatrixUnDirectedUnWeighted(GraphPair &graph) {
   }
 }
 
+void makeAdjMatrix_UnDirected_Weighted(graphMap &graph) {
+  int number_of_vertex = graph.size();
+  int number_of_edges = graph.size();
+  pair<int, vector<vector<int>>> adj_list;
+  for (int index = 0; index < number_of_vertex; index++) {
+    for (int edge = 0; edge < number_of_edges; edge++) {
+    }
+  }
+}
+void makeAdjMatrix_Directed_UnWeighted(GraphPair &graph) {
+  int vertex = graph.first;
+  VectorVectorInt edges = graph.second;
+  VectorVectorBool adj_matrix(vertex, VectorBool(vertex, false));
+  for (auto edge : edges) {
+    int u = edge[0];
+    int v = edge[1];
+    adj_matrix[u][v] = true;
+  }
+  for (int i = 0; i < vertex; i++) {
+    cout << "Row " << i << ": ";
+    for (int j = 0; j < vertex; j++) {
+      cout << adj_matrix[i][j] << " ";
+    }
+    cout << endl;
+  }
+}
+void makeAdjMatrix_Directed_Weighted(GraphPair &graph) {
+  int vertex = graph.first;
+  VectorVectorInt edges = graph.second;
+  VectorVectorBool adj_matrix(vertex, VectorBool(vertex, false));
+  for (auto edge : edges) {
+    int u = edge[0];
+    int v = edge[1];
+    adj_matrix[u][v] = edge[1];
+  }
+  for (int i = 0; i < vertex; i++) {
+    cout << "Row " << i << ": ";
+    for (int j = 0; j < vertex; j++) {
+      cout << adj_matrix[i][j] << " ";
+    }
+    cout << endl;
+  }
+}
 void makeAdjList(GraphPair &graph) {
   int vertex = graph.first;
   VectorVectorInt edges = graph.second;
@@ -93,7 +143,61 @@ void makeAdjList(GraphPair &graph) {
     cout << endl;
   }
 }
+void makeAdjListUndirectedWeighted(GraphPair &graph) {
+  int vertex = graph.first;
+  VectorVectorInt edges = graph.second;
+  UnorderedMapIntToSet adj_list;
+  for (auto edge : edges) {
+    int u = edge[0];
+    int v = edge[1];
+    adj_list[u].insert(v);
+    // adj_list[v].insert(u); // undirected graph
+  }
+  for (auto &[key, value] : adj_list) {
+    cout << "Vertex " << key << ": ";
+    for (auto nbr : value) {
+      cout << nbr << " ";
+    }
+    cout << endl;
+  }
+}
 
+void makeAdjListDirectedUnWeighted(GraphPair &graph) {
+  int vertex = graph.first;
+  VectorVectorInt edges = graph.second;
+  UnorderedMapIntToSet adj_list;
+  for (auto edge : edges) {
+    int u = edge[0];
+    int v = edge[1];
+    adj_list[u].insert(v);
+    adj_list[v].insert(u); // undirected graph
+  }
+  for (auto &[key, value] : adj_list) {
+    cout << "Vertex " << key << ": ";
+    for (auto nbr : value) {
+      cout << nbr << " ";
+    }
+    cout << endl;
+  }
+}
+void makeAdjListDirectedWeighted(GraphPair &graph) {
+  int vertex = graph.first;
+  VectorVectorInt edges = graph.second;
+  UnorderedMapIntToSet adj_list;
+  for (auto edge : edges) {
+    int u = edge[0];
+    int v = edge[1];
+    adj_list[u].insert(v);
+    //    adj_list[v].insert(u); // undirected graph
+  }
+  for (auto &[key, value] : adj_list) {
+    cout << "Vertex " << key << ": ";
+    for (auto nbr : value) {
+      cout << nbr << " ";
+    }
+    cout << endl;
+  }
+}
 void convertToAdjList(VectorVectorBool &adj_matrix) {
   //
 }
@@ -112,7 +216,7 @@ GraphPair dummyGraph() {
 
 void solve() {
   GraphPair graph1 = dummyGraph();
-  makeAdjMatrixUnDirectedUnWeighted(graph1);
+  makeAdjMatrix_UnDirected_UnWeighted(graph1);
   makeAdjList(graph1);
 }
 
