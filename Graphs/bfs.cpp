@@ -117,13 +117,9 @@ void print_bfs(umivi &adj_list, int start_vertex) {
 void djisktra(umivi &adj_list, int start_vertex) {
 
   vb visited(adj_list.size(), false);
-  priority_queue<pii, vector<pii>, greater<pii>> pq;
-  pq.push({0, start_vertex});
-  bfs_helper(start_vertex, adj_list, visited);
-
-  forn(i, visited.size()) {
-    if (!visited[i + 1]) {
-      bfs_helper(i + 1, adj_list, visited);
+  int size = adj_list.size();
+  for (int index = 0; index < size; index++) {
+    for (auto row : adj_list[index]) {
     }
   }
   cout << "\n";
